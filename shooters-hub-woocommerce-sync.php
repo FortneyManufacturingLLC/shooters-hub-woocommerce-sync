@@ -7,17 +7,38 @@
  * License: GPL-2.0-or-later
  * Text Domain: shooters-hub-woocommerce-sync
  * Requires Plugins: woocommerce
+ * Update URI: https://updates.fortneymfg.com/plugins/shooters-hub-woocommerce-sync
+ * GitHub Plugin URI: https://github.com/FortneyManufacturingLLC/shooters-hub-woocommerce-sync
+ * GitHub Branch: main
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('SHWC_SYNC_VERSION', '0.1.1');
-define('SHWC_SYNC_FILE', __FILE__);
+if (!defined('SHWC_SYNC_VERSION')) {
+    define('SHWC_SYNC_VERSION', '0.1.1');
+}
+if (!defined('SHWC_SYNC_FILE')) {
+    define('SHWC_SYNC_FILE', __FILE__);
+}
+if (!defined('SHWC_SYNC_SLUG')) {
+    define('SHWC_SYNC_SLUG', 'shooters-hub-woocommerce-sync');
+}
+if (!defined('SHWC_SYNC_UPDATES_BASE_URL')) {
+    define('SHWC_SYNC_UPDATES_BASE_URL', 'https://updates.fortneymfg.com');
+}
+if (!defined('SHWC_SYNC_UPDATES_CHANNEL')) {
+    define('SHWC_SYNC_UPDATES_CHANNEL', 'stable');
+}
 define('SHWC_SYNC_OPTION', 'shwc_sync_options');
 define('SHWC_SYNC_LOG_OPTION', 'shwc_sync_logs');
 define('SHWC_SYNC_ACTION', 'shwc_sync_product');
+
+$shwc_sync_autoload = __DIR__ . '/vendor/autoload.php';
+if (file_exists($shwc_sync_autoload)) {
+    require_once $shwc_sync_autoload;
+}
 
 final class Shooters_Hub_WooCommerce_Sync {
     private static ?Shooters_Hub_WooCommerce_Sync $instance = null;
@@ -624,3 +645,29 @@ final class Shooters_Hub_WooCommerce_Sync {
 }
 
 Shooters_Hub_WooCommerce_Sync::instance();
+
+if (class_exists('\\Fortney\\PluginCore\\V1\\Core\\Bootstrap') && class_exists('\\Fortney\\PluginCore\\V1\\Core\\PluginIdentity')) {
+    $shwc_sync_identity = new \Fortney\PluginCore\V1\Core\PluginIdentity(
+        SHWC_SYNC_SLUG,
+        __FILE__,
+        SHWC_SYNC_VERSION,
+        'Shooters Hub WooCommerce Sync',
+        SHWC_SYNC_UPDATES_BASE_URL,
+        SHWC_SYNC_UPDATES_CHANNEL
+    );
+
+    $shwc_sync_credentials = null;
+    if (defined('SHWC_SYNC_UPDATES_SITE_KEY') && defined('SHWC_SYNC_UPDATES_SITE_SECRET') && SHWC_SYNC_UPDATES_SITE_KEY && SHWC_SYNC_UPDATES_SITE_SECRET) {
+        $shwc_sync_credentials = new \Fortney\PluginCore\V1\Update\SiteCredentials(
+            SHWC_SYNC_UPDATES_SITE_KEY,
+            SHWC_SYNC_UPDATES_SITE_SECRET
+        );
+    } elseif (defined('FORTNEY_UPDATES_SITE_KEY') && defined('FORTNEY_UPDATES_SITE_SECRET') && FORTNEY_UPDATES_SITE_KEY && FORTNEY_UPDATES_SITE_SECRET) {
+        $shwc_sync_credentials = new \Fortney\PluginCore\V1\Update\SiteCredentials(
+            FORTNEY_UPDATES_SITE_KEY,
+            FORTNEY_UPDATES_SITE_SECRET
+        );
+    }
+
+    \Fortney\PluginCore\V1\Core\Bootstrap::registerUpdater($shwc_sync_identity, $shwc_sync_credentials);
+}
