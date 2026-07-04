@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Shooters Hub WooCommerce Sync
  * Description: Sync WooCommerce catalog products to The Shooters Hub Swap Meet as brand-backed vendor listings.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: Fortney Manufacturing LLC
  * License: GPL-2.0-or-later
  * Text Domain: shooters-hub-woocommerce-sync
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('SHWC_SYNC_VERSION')) {
-    define('SHWC_SYNC_VERSION', '0.1.1');
+    define('SHWC_SYNC_VERSION', '0.1.2');
 }
 if (!defined('SHWC_SYNC_FILE')) {
     define('SHWC_SYNC_FILE', __FILE__);
@@ -86,6 +86,32 @@ final class Shooters_Hub_WooCommerce_Sync {
         echo '<div class="notice notice-error"><p>Shooters Hub WooCommerce Sync requires WooCommerce.</p></div>';
     }
 
+    private function shooters_hub_menu_exists(): bool {
+        global $menu;
+        if (!is_array($menu)) {
+            return false;
+        }
+        foreach ($menu as $item) {
+            if (isset($item[2]) && $item[2] === 'shooters-hub') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function render_hub_page(): void {
+        if (!current_user_can('manage_woocommerce')) {
+            return;
+        }
+        ?>
+        <div class="wrap">
+            <h1>Shooters Hub</h1>
+            <p>Configure Shooters Hub integrations for this WordPress site.</p>
+            <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=shooters-hub-sync')); ?>">Open WooCommerce Sync</a></p>
+        </div>
+        <?php
+    }
+
     private function default_options(): array {
         return [
             'api_base' => 'https://us-central1-the-shooters-hub.cloudfunctions.net/api',
@@ -118,19 +144,22 @@ final class Shooters_Hub_WooCommerce_Sync {
     }
 
     public function admin_menu(): void {
-        add_menu_page(
-            'Shooters Hub Sync',
-            'Shooters Hub Sync',
-            'manage_woocommerce',
-            'shooters-hub-sync',
-            [$this, 'render_connection_page'],
-            'dashicons-update',
-            56
-        );
-        add_submenu_page('shooters-hub-sync', 'Connection', 'Connection', 'manage_woocommerce', 'shooters-hub-sync', [$this, 'render_connection_page']);
-        add_submenu_page('shooters-hub-sync', 'Products', 'Products', 'manage_woocommerce', 'shooters-hub-products', [$this, 'render_products_page']);
-        add_submenu_page('shooters-hub-sync', 'Rules', 'Rules', 'manage_woocommerce', 'shooters-hub-rules', [$this, 'render_rules_page']);
-        add_submenu_page('shooters-hub-sync', 'Sync Log', 'Sync Log', 'manage_woocommerce', 'shooters-hub-sync-log', [$this, 'render_log_page']);
+        if (!$this->shooters_hub_menu_exists()) {
+            add_menu_page(
+                'Shooters Hub',
+                'Shooters Hub',
+                'manage_woocommerce',
+                'shooters-hub',
+                [$this, 'render_hub_page'],
+                'dashicons-location-alt',
+                56
+            );
+        }
+
+        add_submenu_page('shooters-hub', 'WooCommerce Sync', 'WooCommerce Sync', 'manage_woocommerce', 'shooters-hub-sync', [$this, 'render_connection_page']);
+        add_submenu_page('shooters-hub', 'Products', 'Products', 'manage_woocommerce', 'shooters-hub-products', [$this, 'render_products_page']);
+        add_submenu_page('shooters-hub', 'Rules', 'Rules', 'manage_woocommerce', 'shooters-hub-rules', [$this, 'render_rules_page']);
+        add_submenu_page('shooters-hub', 'Sync Log', 'Sync Log', 'manage_woocommerce', 'shooters-hub-sync-log', [$this, 'render_log_page']);
     }
 
     public function register_settings(): void {
@@ -645,6 +674,12 @@ final class Shooters_Hub_WooCommerce_Sync {
 }
 
 Shooters_Hub_WooCommerce_Sync::instance();
+
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), function(array $links): array {
+    array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=shooters-hub-sync')) . '">Settings</a>');
+    $links[] = '<a href="' . esc_url(self_admin_url('update-core.php?force-check=1')) . '">Check updates</a>';
+    return $links;
+});
 
 if (class_exists('\\Fortney\\PluginCore\\V1\\Core\\Bootstrap') && class_exists('\\Fortney\\PluginCore\\V1\\Core\\PluginIdentity')) {
     $shwc_sync_identity = new \Fortney\PluginCore\V1\Core\PluginIdentity(
