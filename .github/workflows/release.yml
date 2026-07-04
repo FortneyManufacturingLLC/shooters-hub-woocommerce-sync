@@ -1,0 +1,20 @@
+name: Plugin Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    uses: FortneyManufacturingLLC/fortney-updates/.github/workflows/plugin-release-reusable.yml@main
+    with:
+      plugin_slug: shooters-hub-woocommerce-sync
+      main_file: shooters-hub-woocommerce-sync.php
+      readme_file: README.md
+      update_publish_url: https://updates.fortneymfg.com/v1/publisher/wp/releases
+      channel: stable
+    secrets:
+      updates_publisher_token: ${{ secrets.UPDATES_PUBLISHER_TOKEN }}
+      gcp_workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+      gcp_service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
