@@ -57,3 +57,9 @@ If no rule matches, Shooters Hub applies its own category hints and then falls b
 ## Release
 
 Tag a release in GitHub. The package workflow creates an installable plugin ZIP artifact.
+
+## License
+
+GPL-2.0-or-later. See [`LICENSE`](LICENSE).
+
+These licensing choices are guided by Fortney Manufacturing LLC's [Open Source, Community Stewardship & Intellectual Property Policy](https://github.com/FortneyManufacturingLLC/governance#readme), which explains how we choose licenses, handle contributions, and offer alternative commercial licensing.
