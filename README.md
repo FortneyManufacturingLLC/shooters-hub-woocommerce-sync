@@ -63,3 +63,9 @@ Tag a release in GitHub. The package workflow creates an installable plugin ZIP 
 GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 These licensing choices are guided by Fortney Manufacturing LLC's [Open Source, Community Stewardship & Intellectual Property Policy](https://github.com/FortneyManufacturingLLC/governance#readme), which explains how we choose licenses, handle contributions, and offer alternative commercial licensing.
+
+## Shared domain requirements
+
+[System requirements](docs/SRS.md) (compact profile) · [Contributing](CONTRIBUTING.md) · [Health](docs/srs-health.md) · [Evidence](docs/srs-evidence.md) · [Index](docs/srs-index.md)
+
+The proposed baseline describes the shared domain scope. Verification of product behavior remains open.

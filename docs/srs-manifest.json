@@ -1,0 +1,76 @@
+{
+  "schema": "fortney-srs-manifest/v1",
+  "generated_by": "engineering-standards/scripts/srs_report.py",
+  "profile": "compact",
+  "source": "docs/SRS.md",
+  "summary": {
+    "total_requirements": 3,
+    "by_priority": {
+      "MUST": 3
+    },
+    "by_category": {
+      "Contract": 3
+    },
+    "by_status": {
+      "planned": 3
+    }
+  },
+  "sections": [
+    {
+      "file": "docs/SRS.md",
+      "title": "3 Requirements",
+      "requirement_count": 3,
+      "requirement_ids": [
+        "R-WCSYNC-001",
+        "R-WCSYNC-002",
+        "R-WCSYNC-003"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-WCSYNC-001",
+      "priority": "MUST",
+      "category": "Contract",
+      "summary": "Keep the store, public brand and managing accounts distinct.",
+      "source": "C1",
+      "verification": "Changing a manager leaves the store and brand IDs unchanged.",
+      "section": "3 Requirements",
+      "file": "docs/SRS.md",
+      "line": 25,
+      "evidence_status": "planned",
+      "evidence": "TBD",
+      "waiver": "—"
+    },
+    {
+      "id": "R-WCSYNC-002",
+      "priority": "MUST",
+      "category": "Contract",
+      "summary": "Preserve variation identity and pricing independently of the parent product.",
+      "source": "C2",
+      "verification": "Two variations sharing a parent retain distinct SKUs and prices.",
+      "section": "3 Requirements",
+      "file": "docs/SRS.md",
+      "line": 26,
+      "evidence_status": "planned",
+      "evidence": "TBD",
+      "waiver": "—"
+    },
+    {
+      "id": "R-WCSYNC-003",
+      "priority": "MUST",
+      "category": "Contract",
+      "summary": "Handle replay, stock changes and source deletion independently.",
+      "source": "C3",
+      "verification": "Replaying an import creates no duplicate. Zero stock preserves the listing and a confirmed deletion removes it from active results.",
+      "section": "3 Requirements",
+      "file": "docs/SRS.md",
+      "line": 27,
+      "evidence_status": "planned",
+      "evidence": "TBD",
+      "waiver": "—"
+    }
+  ],
+  "adrs": [],
+  "options": []
+}
