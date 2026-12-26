@@ -1,0 +1,21 @@
+name: Domain requirements
+on:
+  pull_request:
+    paths: ['docs/**', 'README.md', 'CONTRIBUTING.md', '.github/workflows/domain-srs.yml']
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    uses: FortneyManufacturingLLC/engineering-standards/.github/workflows/srs-validate.yml@78dac5facf5dd185f10042ebbaacee110ac0048b
+    with:
+      standards-ref: 78dac5facf5dd185f10042ebbaacee110ac0048b
+      srs-path: docs/SRS.md
+      profile: compact
+  report:
+    uses: FortneyManufacturingLLC/engineering-standards/.github/workflows/srs-report.yml@78dac5facf5dd185f10042ebbaacee110ac0048b
+    with:
+      standards-ref: 78dac5facf5dd185f10042ebbaacee110ac0048b
+      srs-path: docs/SRS.md
+      profile: compact
