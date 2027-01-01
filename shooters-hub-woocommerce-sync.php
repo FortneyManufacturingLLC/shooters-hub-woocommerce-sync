@@ -495,12 +495,8 @@ final class Shooters_Hub_WooCommerce_Sync {
         if ($options['sync_scope'] === 'in_stock' && !$product->is_in_stock()) {
             return false;
         }
-        $exclude_skus = array_filter(
-            array_map('trim', preg_split('/\r?\n/', (string)$options['exclude_skus'])),
-            static fn($sku) => $sku !== ''
-        );
-        $sku = (string)$product->get_sku();
-        if ($sku !== '' && in_array($sku, $exclude_skus, true)) {
+        $exclude_skus = array_filter(array_map('trim', preg_split('/\r?\n/', (string)$options['exclude_skus'])));
+        if ($product->get_sku() && in_array($product->get_sku(), $exclude_skus, true)) {
             return false;
         }
         $category_ids = wc_get_product_term_ids($product->get_id(), 'product_cat');
