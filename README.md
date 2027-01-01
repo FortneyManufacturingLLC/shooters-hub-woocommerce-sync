@@ -27,7 +27,7 @@ After activation, open **Shooters Hub Sync** in WordPress admin.
 
 - **Connection**: API base URL, sync key, store ID, store URL, brand ID, buyer flow, publish mode. The default API base is the direct Shooters Hub Firebase Functions API endpoint.
 - **Products**: all products, in-stock filter, per-product sync, per-product whitelist/blacklist.
-- **Rules**: global all-products/in-stock mode, category/tag whitelist and blacklist, SKU blacklist, optional category mapping JSON.
+- **Rules**: global all-products/in-stock mode, category/tag whitelist and blacklist, SKU blacklist (one exact SKU per line, including `0`), optional category mapping JSON.
 - **Sync Log**: recent sync requests and API responses.
 
 ## Default Behavior
