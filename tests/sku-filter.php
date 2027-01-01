@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+if (PHP_SAPI !== 'cli' && !(defined('SHWC_SYNC_TEST_RUNNER') && SHWC_SYNC_TEST_RUNNER === true)) {
+    http_response_code(404);
+    exit(2);
+}
+
 define('ABSPATH', '/');
 function add_action(...$args): void {}
 function register_activation_hook(...$args): void {}
