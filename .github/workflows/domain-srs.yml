@@ -1,7 +1,6 @@
 name: Domain requirements
 on:
   pull_request:
-    paths: ['docs/**', 'README.md', 'CONTRIBUTING.md', '.github/workflows/domain-srs.yml']
   push:
     branches: [main]
 permissions:
