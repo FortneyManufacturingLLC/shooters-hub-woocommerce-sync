@@ -1,0 +1,30 @@
+name: PHP regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  php-regression:
+    name: php-regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact change revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify checked out revision
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Lint PHP files
+        run: php -l shooters-hub-woocommerce-sync.php && php -l tests/sku-filter.php
+      - name: Run SKU regression fixture
+        run: php tests/sku-filter.php
