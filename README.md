@@ -56,7 +56,12 @@ If no rule matches, Shooters Hub applies its own category hints and then falls b
 
 ## Release
 
-Tag a release in GitHub. The package workflow creates an installable plugin ZIP artifact.
+Push a `v`-prefixed Git tag such as `v1.2.3` to trigger the release automation. The tag version (without the `v`) must match the plugin header version.
+
+- **Package release** ([`.github/workflows/package-release.yml`](.github/workflows/package-release.yml)) builds an installable plugin ZIP and uploads it as a GitHub Actions artifact.
+- **Plugin Release** ([`.github/workflows/release.yml`](.github/workflows/release.yml)) validates the version and publishes the release through the configured update service.
+
+Both workflows can also be run manually with `workflow_dispatch`.
 
 ## License
 
